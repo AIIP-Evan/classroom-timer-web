@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111214" />
+    <title>课堂计时器</title>
+    <script type="module" crossorigin src="./assets/index-BMCTxVtw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C7zDyI2E.css">
+  <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+  <body>
+    <main id="app">
+      <section id="setup-view" aria-labelledby="setup-title">
+        <form id="timer-form" novalidate>
+          <h1 id="setup-title">课堂计时器</h1>
+          <label for="task-name">任务名称</label>
+          <input id="task-name" maxlength="80" autocomplete="off" />
+
+          <div aria-label="常用时间">
+            <button type="button" data-preset="2" aria-pressed="false">2分钟</button>
+            <button type="button" data-preset="5" aria-pressed="false">5分钟</button>
+            <button type="button" data-preset="10" aria-pressed="false">10分钟</button>
+            <button type="button" data-preset="15" aria-pressed="false">15分钟</button>
+          </div>
+
+          <div>
+            <label for="minutes">分钟</label>
+            <input id="minutes" inputmode="numeric" value="0" />
+            <label for="seconds">秒</label>
+            <input id="seconds" inputmode="numeric" value="0" />
+          </div>
+          <p id="time-error" role="alert"></p>
+          <button id="preview-sound" type="button">试听提醒声音</button>
+          <p id="sound-help">试听后请确认电脑没有静音。</p>
+          <button type="submit">开始倒计时</button>
+        </form>
+      </section>
+
+      <section id="timer-view" hidden aria-label="课堂倒计时">
+        <h1 id="timer-title"></h1>
+        <p id="timer-status" aria-live="polite"></p>
+        <output id="timer-digits" aria-label="剩余时间">00:00</output>
+        <div id="timer-progress" role="progressbar" aria-label="剩余时间比例">
+          <div id="timer-progress-fill"></div>
+        </div>
+        <div id="timer-controls" data-visible="true">
+          <button id="pause-resume" type="button">暂停</button>
+          <button id="add-minute" type="button">增加1分钟</button>
+          <button id="restart" type="button">重新开始</button>
+          <button id="finish-early" type="button">提前结束</button>
+          <button id="fullscreen" type="button">进入全屏</button>
+          <button id="return-settings" type="button">返回设置</button>
+        </div>
+        <div id="completion-actions" hidden>
+          <button id="replay" type="button">再来一次</button>
+          <button id="completion-return" type="button">返回设置</button>
+        </div>
+        <p id="sound-error" role="alert"></p>
+      </section>
+    </main>
+  </body>
+</html>
